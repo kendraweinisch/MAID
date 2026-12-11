@@ -1858,6 +1858,10 @@ export const notFound = {
   title: 'Page not found',
   description: 'This page does not exist.',
   body: `
+<script>
+// Old addresses from when the site lived under /MAID/: send them to the same page at the root.
+var oldPath = location.pathname; if (oldPath.toLowerCase() === '/maid' || oldPath.toLowerCase().indexOf('/maid/') === 0) location.replace((oldPath.slice(5) || '/') + location.search + location.hash);
+</script>
 <section class="section"><div class="wrap prose">
 <h1>Page not found</h1>
 <p class="lead" style="margin:20px 0">That page doesn't exist, or it has moved. These may help:</p>
